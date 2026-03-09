@@ -1,0 +1,93 @@
+{
+  "topic": "agentic ai evals",
+  "notes": [
+    {
+      "url": "https://example.com/agentic-ai-overview",
+      "title": "Agentic AI overview",
+      "text": "Agentic AI systems are more than single-turn text generation. They can choose actions, use tools, and maintain state over multiple steps. This makes them suitable for tasks such as research, planning, and orchestration."
+    },
+    {
+      "url": "https://example.com/evals-guide",
+      "title": "Evals for LLM systems",
+      "text": "Evals for LLM systems often include deterministic checks such as schema validity, citation presence, and length constraints, plus model-graded checks for coherence, factual grounding, and completeness."
+    },
+    {
+      "url": "https://example.com/multi-step-workflows",
+      "title": "Multi-step AI workflows",
+      "text": "Multi-step AI workflows benefit from explicit state, retries, and intermediate observations. Failures should be tracked so agents can recover rather than loop."
+    }
+  ],
+  "brief": {
+    "topic": "agentic ai evals",
+    "executiveSummary": "Agentic AI systems operate over multiple steps, choose actions, use tools, and maintain state, making them suitable for complex tasks like research, planning, and orchestration. Evaluations commonly combine deterministic checks (e.g., schema validity, citation presence, length) with model-graded assessments (e.g., coherence, factual grounding, completeness). For multi-step workflows, explicit state, retries, and tracking failures are important so agents can recover rather than loop—implications for evaluation include observing intermediate steps and recovery behavior alongside final outputs.",
+    "claims": [
+      {
+        "claim": "Agentic AI systems extend beyond single-turn generation to choose actions, use tools, and maintain state over multiple steps; they suit tasks such as research, planning, and orchestration.",
+        "evidence": [
+          {
+            "sourceUrl": "https://example.com/agentic-ai-overview",
+            "snippet": "Agentic AI systems are more than single-turn text generation. They can choose actions, use tools, and maintain state over multiple steps. This makes them suitable for tasks such as research, planning, and orchestration."
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim": "LLM evaluations often pair deterministic checks (schema validity, citation presence, length constraints) with model-graded checks (coherence, factual grounding, completeness).",
+        "evidence": [
+          {
+            "sourceUrl": "https://example.com/evals-guide",
+            "snippet": "Evals for LLM systems often include deterministic checks such as schema validity, citation presence, and length constraints, plus model-graded checks for coherence, factual grounding, and completeness."
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim": "Multi-step AI workflows benefit from explicit state, retries, and intermediate observations, with failure tracking to enable recovery and prevent loops.",
+        "evidence": [
+          {
+            "sourceUrl": "https://example.com/multi-step-workflows",
+            "snippet": "Multi-step AI workflows benefit from explicit state, retries, and intermediate observations. Failures should be tracked so agents can recover rather than loop."
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim": "Evaluations of agentic systems may need to observe intermediate steps and recovery behavior, not just final outputs, given their multi-step nature and the value of failure tracking for recovery.",
+        "evidence": [
+          {
+            "sourceUrl": "https://example.com/agentic-ai-overview",
+            "snippet": "Agentic AI systems are more than single-turn text generation. They can choose actions, use tools, and maintain state over multiple steps."
+          },
+          {
+            "sourceUrl": "https://example.com/multi-step-workflows",
+            "snippet": "Failures should be tracked so agents can recover rather than loop."
+          }
+        ],
+        "confidence": "medium"
+      }
+    ],
+    "openQuestions": [
+      "How should evaluators define success criteria that capture both final task quality and intermediate agent behavior (e.g., tool-use correctness, state transitions)?",
+      "What metrics best quantify recovery from failures and avoidance of looping in practice?",
+      "How can model-graded checks be made reliable and unbiased for multi-step agent outputs?",
+      "What level of observability (logs, traces, intermediate artifacts) is necessary for robust agentic evaluations without overburdening the system?",
+      "How to design reproducible scenarios that reflect real-world tool use and orchestration complexity?"
+    ],
+    "nextVerificationSteps": [
+      "Survey additional sources for concrete case studies of agentic evaluations across tasks like research and planning.",
+      "Identify evaluation harnesses or frameworks that support logging intermediate steps, retries, and failure recovery.",
+      "Prototype a small multi-step task with explicit state and add deterministic plus model-graded checks; measure loop frequency and recovery success.",
+      "Compare outcomes when evaluations consider only final outputs versus when they include intermediate observations and error recovery.",
+      "Assess inter-rater and model-graded agreement for coherence and factual grounding on multi-step agent traces."
+    ]
+  },
+  "eval": {
+    "schemaValid": true,
+    "claimCount": 4,
+    "uniqueClaims": {},
+    "duplicateClaimCount": 0,
+    "citationCoverage": 1,
+    "uniqueSourceCount": 3,
+    "passed": true
+  }
+}
