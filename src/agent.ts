@@ -2,8 +2,8 @@ import OpenAI from "openai";
 import { z } from "zod";
 import { buildPlannerPrompt, SYSTEM_PROMPT } from "./prompts.js";
 import { briefSchema } from "./types/schema.js";
-import {fetchPage} from "./tools/fetchPage.js";
-import {searchWeb} from "./tools/searchWeb.js"
+import {fetchPage} from "./tools/retrieval.js";
+import {searchWeb} from "./tools/retrieval.js"
 import {extractText} from "./tools/extractText.js"
 import type { AgentState, Brief } from "./types";
 
@@ -39,7 +39,7 @@ export async function runAgent(topic: string): Promise<{
     const plannerInput = buildPlannerPrompt(state);
 
     const response = await client.responses.create({
-      model: "gpt-5",
+      model: "gpt-4o",
       input: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: plannerInput },

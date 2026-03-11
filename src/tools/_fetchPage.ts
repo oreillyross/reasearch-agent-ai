@@ -1,3 +1,6 @@
+const SEARCH_MODE = process.env.SEARCH_MODE ?? "mock";
+// "mock" | "real"
+
 const MOCK_PAGES: Record<string, string> = {
   "https://example.com/agentic-ai-overview":
     `Agentic AI systems are more than single-turn text generation.
@@ -15,5 +18,9 @@ const MOCK_PAGES: Record<string, string> = {
 };
 
 export async function fetchPage(url: string): Promise<string> {
+  if (SEARCH_MODE === "mock") {
   return MOCK_PAGES[url] ?? "";
+ 
+  }
+  return realFetchPage(url);
 }

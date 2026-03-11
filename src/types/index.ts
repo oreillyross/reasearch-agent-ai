@@ -1,3 +1,26 @@
+export type SourceType =
+  | "official"
+  | "docs"
+  | "news"
+  | "blog"
+  | "unknown";
+
+export type SearchResult = {
+  title: string;
+  url: string;
+  snippet: string;
+  domain?: string;
+};
+
+export type SourceNote = {
+  url: string;
+  title?: string;
+  text: string;
+  snippet?: string;
+  retrievedAt: string;
+  sourceType?: SourceType;
+};
+
 export type Evidence = {
   sourceUrl: string;
   snippet: string;
@@ -17,11 +40,6 @@ export type Brief = {
   nextVerificationSteps: string[];
 };
 
-export type SearchResult = {
-  title: string;
-  url: string;
-  snippet: string;
-};
 
 export type AgentState = {
   topic: string;

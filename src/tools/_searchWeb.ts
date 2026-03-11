@@ -1,5 +1,8 @@
 import type { SearchResult } from "../types";
 
+const SEARCH_MODE = process.env.SEARCH_MODE ?? "mock";
+// "mock" | "real"
+
 const DEFAULT_RESULTS: SearchResult[] = [
   {
     title: "Agentic AI overview",
@@ -19,21 +22,26 @@ const DEFAULT_RESULTS: SearchResult[] = [
 ];
 
 
-
 export async function searchWeb(query: string): Promise<SearchResult[]> {
   const q = query.toLowerCase();
 
-  if (
-    q.includes("agent") ||
-    q.includes("agentic") ||
-    q.includes("eval") ||
-    q.includes("llm") ||
-    q.includes("workflow") ||
-    q.includes("research")
-  ) {
-    return DEFAULT_RESULTS;
+  if (SEARCH_MODE === "mock") {
+    if (
+      q.includes("agent") ||
+      q.includes("agentic") ||
+      q.includes("eval") ||
+      q.includes("llm") ||
+      q.includes("workflow") ||
+      q.includes("research")
+    ) {
+      return DEFAULT_RESULTS;
+    }
+
+    return DEFAULT_RESULTS.slice(0, 2);
   }
 
-  return DEFAULT_RESULTS.slice(0, 2);
+  return realSearchWeb(query);
+  
+  
 }
 

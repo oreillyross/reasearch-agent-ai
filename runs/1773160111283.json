@@ -1,0 +1,84 @@
+{
+  "topic": "agentic ai evals",
+  "notes": [
+    {
+      "url": "https://www.aisi.gov.uk/work/the-inspect-sandboxing-toolkit-scalable-and-secure-ai-agent-evaluations",
+      "title": "The Inspect Sandboxing Toolkit: Scalable and secure AI agent evaluations",
+      "text": "The Inspect Sandboxing Toolkit: Scalable and secure AI agent evaluations | AISI Work Read the Frontier AI Trends ReportPlease enable javascript for this website. A A CareersBlogEngineeringThe Inspect Sandboxing Toolkit: Scalable and secure AI agent evaluations A comprehensive toolkit for safely evaluating AI agents.—Aug 7, 2025How do we test AI systems for dangerous capabilities without risking real-world harm? The more capable models become, the harder it is to safely evaluate them. When an agent can execute arbitrary code and interact with critical systems to gain sensitive information, running evaluations without adequate safeguards could put critical systems at risk. Sandboxes are isolated environments for testing and monitoring AI behaviour. When we give a model access to use tools (such as for writing code), we execute that action in a sandbox to limit the model’s access to external systems and data. This lets us evaluate its capabilities without exposing sensitive resources. Today, we’re releasing our toolkit for safely running agentic AI evaluations. Why we built the Inspect Sandboxing Toolkit Sandboxing is a common practice in software development for limiting the resources and impact of potentially untrusted processes. When evaluating AI agents, it is critical that instructions are appropriately sandboxed because they come directly from the agent being evaluated. Running untrusted processes is a mature problem in software engineering – but applying sandboxing to AI agent evaluations in particular presents unique challenges. We need to assess AI agents' capability to interact with arbitrary systems and services to complete a complex, multi-step tasks. But it’s hard to predict ahead of time what tools the model may need to access during this process, how proficient it will be, and whether it will attempt to pursue misaligned goals. While several sandboxes are available for AI evaluations, we found that existing solutions have important limitations. For example, they may allow secure execution of Python code but prevent the agent from accessing the internet or filesystems. Since no solution offered the security, scalability, and flexibility needed for comprehensive agentic evaluations, we built something that did. Our Solution: Sandboxing plugins native to Inspect The Inspect Sandboxing Toolkit is a set of plugins built and open-sourced to accommodate a variety of agentic evaluation environments for advanced AI models, along with documentation on how to approach choosing a sandbox. We wanted to a build a mechanism native to Inspect, our open-source framework for capability evaluations, which is being increasingly adopted across the AI safety and security communities. The toolkit and documentation enable teams to discuss and implement appropriate mitigations for each evaluation's specific risk profile, facilitating case-by-case decisions between senior responsible owners and technical leads. We’ve been using every part of this sandboxing toolkit internally at AISI. We’ve also helped the US Centre for AI Standards and Innovation (CAISI), Model Evaluation and Threat Research (METR) and Apollo Research adopt the open-source sandbox providers for their own agentic evaluations. A distinguishing feature of how Inspect handles sandboxing is the separation of the model execution or inference from the environment where tool calls are made. Inspect itself sits outside of the sandbox and sends commands into it, as requested by the model being tested, to execute code or functions. This architecture provides: Security: Commands are issued from outside the sandbox. Everything that happens inside is explicitly allowed and initiated by Inspect. In the future, we may face the risk of sandboxed agents using injection attacks to attempt to access Inspect's Python code. We are actively considering this scenario and relevant mitigations. Modularity: Isolated scaffolding servers let you easily switch out features and permissions, creating an environment tailored to your desired evaluation. Scalability: The more capable your model – and the higher-stakes your evaluation – the more secure your sandbox will need to be. Inspect-Native lets you easily adapt scaffolds to create environments with varying resource constraints. Our sandboxing toolkit addresses multiple risk scenarios in agentic evaluations. The primary current concern is agents accidentally damaging infrastructure. However, we increasingly run evaluations that deliberately test an agent's ability to escape sandboxes – relevant to our cyber and autonomy risk areas. Looking forward, we're also researching defences against potentially misaligned models that might actively attack their sandboxes. ‍ The toolkit Our toolkit includes three plugins to Inspect: Docker Compose: A tool for managing multi-container evaluation scenarios, allowing you to easily get started with agentic evaluations. Kubernetes Plugin: Allows you to simulate more complex environments, and automatically spin up or shut down containers based on resource demands. Proxmox plugin: Strong virtual machine (VM) isolation for high-risk evaluations. Providing tools can be unhelpful without providing guidance on when to use them, particularly in a novel field like agentic evaluations. So, we also created an accompanying sandboxing protocol to help users understand the appropriate level of sandboxing for their evaluation and provide an end-to-end guide on how to set it up using our three tools. Our sandboxing protocol classifies isolation along three different axes: tooling (restricts model access to certain tools, and/or the ability to execute code), host (prevents a model from escaping or compromising the host system), and network (controls a model’s interaction with external systems – including the internet – over the network). Our vision Our goal is to enable a flourishing ecosystem of secure, scalable, and analysable AI evaluations. Our toolkit lets researchers safely test highly capable agents and offers a standardised framework for use across the AI evaluations community. Its scalable security measures are designed to address emerging threats as AI systems grow more powerful. Looking to evaluate your AI agents securely? Check out our full documentation to get started with Inspect's sandboxing toolkit of products. Thanks for sharing AISI's work!We have copied this figure to your clipboard. You can paste it into your tweet on the next page.(Paste using 'ctrl +v' or 'cmd + v')Proceed with Tweet"
+    },
+    {
+      "url": "https://evals.alignment.org/AR_report.pdf",
+      "title": "Evaluating Language‑Model Agents on Realistic Autonomous Tasks",
+      "text": ""
+    },
+    {
+      "url": "https://arxiv.org/abs/2308.03688",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "text": "[2308.03688] AgentBench: Evaluating LLMs as Agents Computer Science > Artificial Intelligence arXiv:2308.03688 (cs) [Submitted on 7 Aug 2023 (v1), last revised 4 Oct 2025 (this version, v3)] Title:AgentBench: Evaluating LLMs as Agents Authors:Xiao Liu, Hao Yu, Hanchen Zhang, Yifan Xu, Xuanyu Lei, Hanyu Lai, Yu Gu, Hangliang Ding, Kaiwen Men, Kejuan Yang, Shudan Zhang, Xiang Deng, Aohan Zeng, Zhengxiao Du, Chenhui Zhang, Sheng Shen, Tianjun Zhang, Yu Su, Huan Sun, Minlie Huang, Yuxiao Dong, Jie Tang View a PDF of the paper titled AgentBench: Evaluating LLMs as Agents, by Xiao Liu and 21 other authors View PDF HTML (experimental) Abstract:The potential of Large Language Model (LLM) as agents has been widely acknowledged recently. Thus, there is an urgent need to quantitatively \\textit{evaluate LLMs as agents} on challenging tasks in interactive environments. We present AgentBench, a multi-dimensional benchmark that consists of 8 distinct environments to assess LLM-as-Agent's reasoning and decision-making abilities. Our extensive test over \\num API-based and open-sourced (OSS) LLMs shows that, while top commercial LLMs present a strong ability of acting as agents in complex environments, there is a significant disparity in performance between them and many OSS competitors that are no larger than 70B. We identify the typical reasons of failures in environments and LLMs, showing that poor long-term reasoning, decision-making, and instruction following abilities are the main obstacles for developing usable LLM agents. Improving instruction following and training on high quality multi-round alignment data could improve agent performance. And different from existing assumptions, training on code present ambivalent impacts on different agent tasks. Datasets, environments, and an integrated evaluation package for AgentBench are released at this https URL. Comments: Published in ICLR 2024 Subjects: Artificial Intelligence (cs.AI); Computation and Language (cs.CL); Machine Learning (cs.LG) Cite as: arXiv:2308.03688 [cs.AI] (or arXiv:2308.03688v3 [cs.AI] for this version) https://doi.org/10.48550/arXiv.2308.03688 Focus to learn more arXiv-issued DOI via DataCite Submission history From: Xiao Liu [view email] [v1] Mon, 7 Aug 2023 16:08:11 UTC (20,331 KB) [v2] Wed, 25 Oct 2023 07:41:24 UTC (20,908 KB) [v3] Sat, 4 Oct 2025 03:54:18 UTC (20,753 KB) Full-text links: Access Paper: View a PDF of the paper titled AgentBench: Evaluating LLMs as Agents, by Xiao Liu and 21 other authorsView PDFHTML (experimental)TeX Source view license Current browse context: cs.AI < prev | next > new | recent | 2023-08 Change to browse by: cs cs.CL cs.LG References & Citations NASA ADSGoogle Scholar Semantic Scholar export BibTeX citation Loading... BibTeX formatted citation × loading... Data provided by: Bookmark Bibliographic Tools Bibliographic and Citation Tools Bibliographic Explorer Toggle Bibliographic Explorer (What is the Explorer?) Connected Papers Toggle Connected Papers (What is Connected Papers?) Litmaps Toggle Litmaps (What is Litmaps?) scite.ai Toggle scite Smart Citations (What are Smart Citations?) Code, Data, Media Code, Data and Media Associated with this Article alphaXiv Toggle alphaXiv (What is alphaXiv?) Links to Code Toggle CatalyzeX Code Finder for Papers (What is CatalyzeX?) DagsHub Toggle DagsHub (What is DagsHub?) GotitPub Toggle Gotit.pub (What is GotitPub?) Huggingface Toggle Hugging Face (What is Huggingface?) Links to Code Toggle Papers with Code (What is Papers with Code?) ScienceCast Toggle ScienceCast (What is ScienceCast?) Demos Demos Replicate Toggle Replicate (What is Replicate?) Spaces Toggle Hugging Face Spaces (What is Spaces?) Spaces Toggle TXYZ.AI (What is TXYZ.AI?) Related Papers Recommenders and Search Tools Link to Influence Flower Influence Flower (What are Influence Flowers?) Core recommender toggle CORE Recommender (What is CORE?) Author Venue Institution Topic About arXivLabs arXivLabs: experimental projects with community collaborators arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website. Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them. Have an idea for a project that will add value for arXiv's community? Learn more about arXivLabs. Which authors of this paper are endorsers? | Disable MathJax (What is MathJax?)"
+    }
+  ],
+  "brief": {
+    "topic": "agentic ai evals",
+    "executiveSummary": "Agentic AI evaluations focus on safely and systematically testing AI agents’ capabilities and behaviors. Current efforts emphasize secure sandboxing to mitigate real‑world risk during testing and the development of standardized benchmarks that assess how well large language models function as agents across tasks. Early public resources highlight both the need for stronger safeguards as models scale and the emergence of purpose-built agent benchmarks.",
+    "claims": [
+      {
+        "claim": "Secure sandboxing is a central approach for safely evaluating AI agents to avoid real‑world harm during tests.",
+        "evidence": [
+          {
+            "sourceUrl": "https://www.aisi.gov.uk/work/the-inspect-sandboxing-toolkit-scalable-and-secure-ai-agent-evaluations",
+            "snippet": "The Inspect Sandboxing Toolkit: Scalable and secure AI agent evaluations... A comprehensive toolkit for safely evaluating AI agents."
+          },
+          {
+            "sourceUrl": "https://www.aisi.gov.uk/work/the-inspect-sandboxing-toolkit-scalable-and-secure-ai-agent-evaluations",
+            "snippet": "How do we test AI systems for dangerous capabilities without risking real-world harm?"
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim": "As models become more capable, conducting safe evaluations becomes harder and requires stronger safeguards.",
+        "evidence": [
+          {
+            "sourceUrl": "https://www.aisi.gov.uk/work/the-inspect-sandboxing-toolkit-scalable-and-secure-ai-agent-evaluations",
+            "snippet": "The more capable models become, the harder it is to safely evaluate them."
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim": "AgentBench is a benchmark designed to evaluate large language models acting as agents.",
+        "evidence": [
+          {
+            "sourceUrl": "https://arxiv.org/abs/2308.03688",
+            "snippet": "AgentBench: Evaluating LLMs as Agents... Title: AgentBench: Evaluating LLMs as Agents"
+          }
+        ],
+        "confidence": "high"
+      }
+    ],
+    "openQuestions": [
+      "What specific isolation and control mechanisms does the Inspect Sandboxing Toolkit implement, and how do they scale to complex agent behaviors?",
+      "Which task domains and metrics are covered by AgentBench, and how do different model families compare across them?",
+      "How well do sandboxed evaluation results predict real‑world agent performance and risk?",
+      "What additional standardized benchmarks or protocols are emerging for multi‑step, tool‑using agents beyond the currently cited resources?"
+    ],
+    "nextVerificationSteps": [
+      "Review the full AISI Inspect Sandboxing Toolkit page to extract concrete mechanisms, threat models, and deployment guidance.",
+      "Read the AgentBench paper PDF for details on task composition, evaluation metrics, and baseline results.",
+      "Open and summarize the ARC/Alignment report (AR_report.pdf) to capture any methodologies for dangerous capability evaluation and safeguards.",
+      "Cross‑reference other public agent-evaluation frameworks and testbeds to map coverage gaps and overlapping methodologies."
+    ]
+  },
+  "eval": {
+    "schemaValid": true,
+    "claimCount": 3,
+    "citationCoverage": 1,
+    "uniqueSourceCount": 2,
+    "duplicateClaimCount": 0,
+    "summaryTooLong": false,
+    "notesCollected": 0,
+    "shortNotesCount": 0,
+    "trustedSourceRatio": 0,
+    "passed": false
+  }
+}

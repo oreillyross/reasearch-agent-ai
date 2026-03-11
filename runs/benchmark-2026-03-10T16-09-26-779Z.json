@@ -1,0 +1,54 @@
+{
+  "summary": {
+    "totalTopics": 5,
+    "successfulRuns": 0,
+    "failedRuns": 5,
+    "passedRuns": 0,
+    "passRate": 0,
+    "avgClaimCount": 0,
+    "avgCitationCoverage": 0,
+    "avgUniqueSourceCount": 0
+  },
+  "results": [
+    {
+      "topic": "agentic ai evals",
+      "ok": false,
+      "steps": [],
+      "eval": null,
+      "error": "400 Invalid schema for response_format 'search_results': In context=('properties', 'results', 'items'), 'required' is required to be supplied and to be an array including every key in properties. Missing 'domain'.",
+      "brief": null
+    },
+    {
+      "topic": "tool calling in llm systems",
+      "ok": false,
+      "steps": [],
+      "eval": null,
+      "error": "400 Invalid schema for response_format 'search_results': In context=('properties', 'results', 'items'), 'required' is required to be supplied and to be an array including every key in properties. Missing 'domain'.",
+      "brief": null
+    },
+    {
+      "topic": "multi step workflow reliability",
+      "ok": false,
+      "steps": [],
+      "eval": null,
+      "error": "400 Invalid schema for response_format 'search_results': In context=('properties', 'results', 'items'), 'required' is required to be supplied and to be an array including every key in properties. Missing 'domain'.",
+      "brief": null
+    },
+    {
+      "topic": "citation grounded research agents",
+      "ok": false,
+      "steps": [],
+      "eval": null,
+      "error": "400 Invalid schema for response_format 'search_results': In context=('properties', 'results', 'items'), 'required' is required to be supplied and to be an array including every key in properties. Missing 'domain'.",
+      "brief": null
+    },
+    {
+      "topic": "reflection in ai agents",
+      "ok": false,
+      "steps": [],
+      "eval": null,
+      "error": "400 Invalid schema for response_format 'search_results': In context=('properties', 'results', 'items'), 'required' is required to be supplied and to be an array including every key in properties. Missing 'domain'.",
+      "brief": null
+    }
+  ]
+}
